@@ -1,0 +1,86 @@
+{
+  "model": "microsoft/deberta-v3-base",
+  "improvements": [
+    "DeBERTa-v3-base (upgraded from DistilBERT)",
+    "Focal Loss (gamma=2.0, class-weighted alpha)",
+    "Mean Pooling (instead of CLS-only)",
+    "Multi-Sample Dropout (5 masks)",
+    "EDA text augmentation for minority class",
+    "WeightedRandomSampler for class balance",
+    "Gradient accumulation (effective batch=32)",
+    "Differential learning rates (backbone vs head)",
+    "Threshold optimization for binary Task B",
+    "Early stopping with patience=5"
+  ],
+  "config": {
+    "max_len": 256,
+    "batch_size": 8,
+    "accum_steps": 4,
+    "epochs": 20,
+    "lr": 1.5e-05,
+    "focal_gamma": 2.0,
+    "n_dropouts": 5,
+    "n_folds": 5
+  },
+  "task_a": {
+    "accuracy": 0.8705882352941177,
+    "macro_f1": 0.8748426825896911,
+    "weighted_f1": 0.8712755908389137,
+    "confusion_matrix": [
+      [
+        112,
+        21,
+        1
+      ],
+      [
+        26,
+        215,
+        0
+      ],
+      [
+        2,
+        5,
+        43
+      ]
+    ],
+    "class_names": [
+      "Metals",
+      "Mining",
+      "Others"
+    ],
+    "roc_auc": 0.9421667379237532
+  },
+  "task_b": {
+    "accuracy": 0.8070588235294117,
+    "macro_f1": 0.6276709401709402,
+    "weighted_f1": 0.8021940673705379,
+    "confusion_matrix": [
+      [
+        319,
+        37
+      ],
+      [
+        45,
+        24
+      ]
+    ],
+    "class_names": [
+      "Non-Severe",
+      "Severe"
+    ],
+    "roc_auc": 0.6626160234489498,
+    "optimal_threshold": 0.6031865477561951
+  },
+  "previous_results": {
+    "task_a": {
+      "accuracy": 0.8776,
+      "macro_f1": 0.8712,
+      "model": "distilbert-base-uncased"
+    },
+    "task_b": {
+      "accuracy": 0.8424,
+      "macro_f1": 0.5101,
+      "model": "distilbert-base-uncased"
+    }
+  }
+}
